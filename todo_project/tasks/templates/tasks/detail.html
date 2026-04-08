@@ -1,0 +1,26 @@
+{% extends 'tasks/base.html' %}
+
+{% block content %}
+<div class="task-detail">
+    <h2>{{ task.title }}</h2>
+    <div class="detail-info">
+        <p><strong>📅 Создана:</strong> {{ task.created_at|date:"d.m.Y H:i:s" }}</p>
+        <p><strong>📊 Статус:</strong> 
+            <span class="status-badge {% if task.is_completed %}status-completed{% else %}status-pending{% endif %}">
+                {% if task.is_completed %}Выполнена{% else %}В процессе{% endif %}
+            </span>
+        </p>
+    </div>
+    {% if task.description %}
+        <div class="detail-info">
+            <p><strong>📝 Описание:</strong></p>
+            <p>{{ task.description|linebreaks }}</p>
+        </div>
+    {% endif %}
+    <div class="task-actions">
+        <a href="{% url 'task_edit' task.id %}" class="btn-edit">✏️ Редактировать</a>
+        <a href="{% url 'task_delete' task.id %}" class="btn-delete">🗑️ Удалить</a>
+        <a href="{% url 'index' %}" class="btn-view">← Назад</a>
+    </div>
+</div>
+{% endblock %}

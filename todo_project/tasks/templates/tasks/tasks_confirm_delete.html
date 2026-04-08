@@ -1,0 +1,16 @@
+{% extends 'tasks/base.html' %}
+
+{% block content %}
+<div class="delete-confirm">
+    <h2>⚠️ Подтверждение удаления</h2>
+    <p>Вы уверены, что хотите удалить задачу <strong>"{{ task.title }}"</strong>?</p>
+    <p style="color: #f44336;">Это действие нельзя отменить!</p>
+    <div class="button-group">
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn-delete">🗑️ Да, удалить</button>
+        </form>
+        <a href="{% url 'task_detail' task.id %}" class="btn-view">❌ Отмена</a>
+    </div>
+</div>
+{% endblock %}

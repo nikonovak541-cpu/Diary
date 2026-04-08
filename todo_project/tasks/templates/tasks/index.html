@@ -1,0 +1,43 @@
+{% extends 'tasks/base.html' %}
+
+{% block content %}
+    {% if visited_message %}
+        <div class="alert">🎉 С возвращением! Вы уже посещали наш To-Do List</div>
+    {% endif %}
+    
+    <div class="stats">
+        <div class="stat-card"><div class="stat-number">{{ tasks.count }}</div><div class="stat-label">📋 Всего задач</div></div>
+        <div class="stat-card"><div class="stat-number">{{ completed_count }}</div><div class="stat-label">✅ Выполнено</div></div>
+        <div class="stat-card"><div class="stat-number">{{ pending_count }}</div><div class="stat-label">⏳ В процессе</div></div>
+    </div>
+    
+    <div class="filters">
+        <h3>🔍 Фильтры:</h3>
+        <a href="{% url 'index' %}" class="btn {% if not current_filter %}btn-primary{% else %}btn-outline{% endif %}">Все</a>
+        <a href="?completed=true" class="btn {% if current_filter == 'true' %}btn-primary{% else %}btn-outline{% endif %}">Выполненные</a>
+        <a href="?completed=false" class="btn {% if current_filter == 'false' %}btn-primary{% else %}btn-outline{% endif %}">Невыполненные</a>
+    </div>
+    
+    <div class="task-list">
+        {% for task in tasks %}
+            <div class="task-card {% if task.is_completed %}completed{% endif %}">
+                <h3><a href="{% url 'task_detail' task.id %}">{{ task.title|truncatechars:50 }}</a></h3>
+                <p>{{ task.description|truncatechars:100|default:"📝 Нет описания" }}</p>
+                <div class="status-badge {% if task.is_completed %}status-completed{% else %}status-pending{% endif %}">
+                    {% if task.is_completed %}✓ Выполнена{% else %}○ В процессе{% endif %}
+                </div>
+                <p>📅 {{ task.created_at|date:"d.m.Y H:i" }}</p>
+                <div class="task-actions">
+                    <a href="{% url 'task_detail' task.id %}" class="btn-view">Подробнее</a>
+                    <a href="{% url 'task_edit' task.id %}" class="btn-edit">Редактировать</a>
+                    <a href="{% url 'task_delete' task.id %}" class="btn-delete">Удалить</a>
+                </div>
+            </div>
+        {% empty %}
+            <div class="empty-state">
+                <h3>✨ Задач пока нет</h3>
+                <a href="{% url 'task_create' %}" class="btn btn-primary">➕ Создать первую</a>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

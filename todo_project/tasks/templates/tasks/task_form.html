@@ -1,0 +1,27 @@
+{% extends 'tasks/base.html' %}
+
+{% block content %}
+<div class="task-form">
+    <h2>{{ title }}</h2>
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="form-group">
+                {% if field.name == 'is_completed' %}
+                    <div class="checkbox-group">
+                        {{ field }} {{ field.label_tag }}
+                    </div>
+                {% else %}
+                    {{ field.label_tag }}
+                    {{ field }}
+                {% endif %}
+                {% if field.errors %}{{ field.errors }}{% endif %}
+            </div>
+        {% endfor %}
+        <div class="task-actions">
+            <button type="submit" class="btn-primary btn">💾 Сохранить</button>
+            <a href="{% url 'index' %}" class="btn-outline btn">❌ Отмена</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
